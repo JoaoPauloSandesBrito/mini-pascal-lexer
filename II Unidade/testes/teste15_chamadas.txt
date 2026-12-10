@@ -1,0 +1,11 @@
+program chamadas;
+var x: integer;
+procedure mostrar(m: real; c: char);
+begin
+  write(m, c);
+end;
+begin
+  x();
+  mostrar(1);
+  mostrar("texto", 'x');
+end.

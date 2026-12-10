@@ -1,0 +1,6 @@
+program condicao;
+const limite := 5;
+begin
+  if 2 then writeln;
+  read(limite);
+end.

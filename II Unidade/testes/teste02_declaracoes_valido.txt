@@ -1,0 +1,11 @@
+program calculo;
+const limite := 10;
+var x, y: real;
+    contador: integer;
+begin
+    contador := 2;
+    x := 24.40e-04;
+    y := (x + limite) / contador;
+    write("Resultado = ", y);
+end.
+

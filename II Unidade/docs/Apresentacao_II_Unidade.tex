@@ -1,0 +1,144 @@
+% Compilar duas vezes com: pdflatex Apresentacao_II_Unidade.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,array}
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{\frenchspacing}
+\usetheme{Dresden}
+\usefonttheme{serif}
+\usecolortheme{rose}
+\definecolor{vinho}{HTML}{75334E}
+\definecolor{tinta}{HTML}{272331}
+\definecolor{papel}{HTML}{F7F2F4}
+\setbeamercolor{structure}{fg=vinho}
+\setbeamercolor{normal text}{fg=tinta,bg=white}
+\setbeamercolor{frametitle}{fg=vinho,bg=white}
+\setbeamercolor{title}{fg=white,bg=vinho}
+\setbeamercolor{section in head/foot}{fg=white,bg=vinho}
+\setbeamercolor{rodape}{fg=tinta,bg=papel}
+\setbeamercolor{exemplo}{fg=tinta,bg=papel}
+\setbeamerfont{frametitle}{series=\bfseries,size=\LARGE}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.1ex,leftskip=.6cm,rightskip=.6cm]{rodape}\small UESB \enspace|\enspace Compiladores \hfill II unidade \enspace|\enspace \insertframenumber/\inserttotalframenumber\end{beamercolorbox}}
+\setbeamersize{text margin left=.85cm,text margin right=.85cm}
+\newcommand{\autores}{João Paulo Sandes Brito}
+\newcommand{\cod}[1]{\texttt{#1}}
+\newcommand{\rotulo}[1]{{\color{vinho}\small\bfseries #1}\par\smallskip}
+\newenvironment{amostra}{\begin{beamercolorbox}[wd=\linewidth,sep=.24cm]{exemplo}\ttfamily\small\raggedright}{\end{beamercolorbox}}
+\title{Análise sintática e semântica}
+\subtitle{Mini\_Pascal \textperiodcentered\ Trabalho prático da II unidade}
+\author{\autores}
+\institute{Universidade Estadual do Sudoeste da Bahia\\Ciência da Computação \enspace|\enspace Prof. José Carlos Martins Oliveira}
+\date{2026.2}
+\hypersetup{pdftitle={Mini Pascal: análise sintática e semântica},pdfauthor={\autores}}
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\section{Análise}
+\begin{frame}{Três perguntas para uma linha}
+\begin{amostra}total := 3;\end{amostra}
+\medskip
+\renewcommand{\arraystretch}{1.42}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Etapa} & \textbf{O que precisa ser decidido}\\
+\midrule
+Léxico & Quais são os tokens? Identificador, atribuição, inteiro e \cod{;}.\\
+Sintático & A sequência forma uma atribuição seguida de \cod{;} no bloco?\\
+Semântico & \cod{total} foi declarado, pode ser alterado e aceita um inteiro?\\
+\bottomrule
+\end{tabularx}
+\medskip
+\textbf{Saída:} \cod{OK} ou diagnóstico com fase, linha e coluna.
+\end{frame}
+
+\section{Sintaxe}
+\begin{frame}{Uma decisão real da tabela SLR(1)}
+Após ler \cod{program p;}, o analisador está no \textbf{estado 4}.
+\medskip
+
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+\textbf{Próximo token} & \textbf{ACTION} & \textbf{Leitura da ação}\\
+\midrule
+\cod{var}   & deslocar para 6 & Consome \cod{var} e inicia as declarações.\\
+\cod{begin} & reduzir por 5   & Aplica $\mathrm{SECTIONS}\to\varepsilon$ sem consumir \cod{begin}.\\
+\bottomrule
+\end{tabularx}
+\medskip
+
+GOTO$(4,\mathrm{SECTIONS})=8$. A redução usa FOLLOW; o próximo token continua disponível.\\[.55em]
+{\color{vinho}\bfseries 149 estados LR(0) \enspace|\enspace nenhum conflito.}
+\end{frame}
+
+\begin{frame}{A qual \texttt{if} pertence o \texttt{else}?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.56\textwidth}
+\rotulo{Trecho do teste 09}
+\begin{amostra}
+if x < 3 then\\
+\hspace*{1em}while x < 2 do\\
+\hspace*{2em}if x = 0 then x := 1\\
+\hspace*{2em}else x := 2;
+\end{amostra}
+\end{column}
+\begin{column}{.40\textwidth}
+\rotulo{Decisão da gramática}
+O \cod{else} fecha o \cod{if x = 0}. O \cod{if} externo continua sem alternativa.\\[.6em]
+Comandos abertos e fechados eliminam a escolha entre deslocar e reduzir.
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{Semântica}
+\begin{frame}{Um valor não é uma variável}
+\begin{amostra}procedure dobrar(var n: integer);\end{amostra}
+\medskip
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Chamada} & \textbf{Verificação do argumento}\\
+\midrule
+\cod{dobrar(x)} & Válida se \cod{x} é uma variável \cod{integer} visível.\\
+\cod{dobrar(1 + 2)} & Sintaxe válida; o resultado da soma não pode ser alterado por referência.\\
+\bottomrule
+\end{tabularx}
+\medskip
+
+\rotulo{Saída do teste 14}
+{\small\ttfamily SEMANTICO [linha 7, coluna 10]: parâmetro var 'n' exige variável modificável}
+\end{frame}
+
+\section{Demonstração}
+\begin{frame}{Três arquivos para a demonstração}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+\textbf{Teste} & \textbf{O que observar} & \textbf{Resultado}\\
+\midrule
+07 & \cod{somar(3, total)}: valor e referência na mesma chamada. & \cod{OK}\\
+04 & O último comando termina sem \cod{;} antes de \cod{end}. & Sintático, linha 5\\
+13 & \cod{local} é usado fora do procedimento que o declarou. & Semântico, linha 9\\
+\bottomrule
+\end{tabularx}
+\medskip
+
+Na aplicação: \textbf{Abrir .txt} $\rightarrow$ \textbf{Analisar}. No teste 07, a aba \textbf{Símbolos} distingue os parâmetros da variável global.
+\end{frame}
+
+\begin{frame}{O que os testes confirmam}
+{\color{vinho}\Large\bfseries 9 aceitos \quad+\quad 11 rejeitados}\par
+\smallskip
+Os 20 resultados coincidiram com os arquivos de referência, inclusive a fase e a posição dos erros.
+\medskip
+
+\rotulo{Como repetir}
+\begin{amostra}java -jar dist/MiniPascal.jar \mbox{-}\mbox{-}verificar\end{amostra}
+\medskip
+\textbf{Limite:} o analisador reconhece o programa e verifica nomes e tipos. Não executa o código nem garante que uma variável recebeu valor antes do uso.
+\end{frame}
+\end{document}

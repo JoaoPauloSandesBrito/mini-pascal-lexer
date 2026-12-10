@@ -1,0 +1,5 @@
+program sem_declaracao;
+var
+begin
+  writeln;
+end.

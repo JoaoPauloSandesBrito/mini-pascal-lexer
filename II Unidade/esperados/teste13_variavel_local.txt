@@ -1,0 +1,1 @@
+SEMANTICO [linha 9, coluna 11]: identificador 'local' não foi declarado

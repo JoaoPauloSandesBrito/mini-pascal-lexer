@@ -1,0 +1,8 @@
+program contagem;
+procedure contar(n: integer);
+begin
+  if n > 0 then contar(n - 1) else writeln();
+end;
+begin
+  contar(3);
+end.

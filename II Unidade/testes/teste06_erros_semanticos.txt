@@ -1,0 +1,9 @@
+program tipos;
+const limite := 10;
+var quantidade: integer;
+    quantidade: real;
+begin
+    limite := 20;
+    quantidade := 2.5;
+end.
+

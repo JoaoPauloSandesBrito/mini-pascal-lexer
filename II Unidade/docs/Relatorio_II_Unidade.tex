@@ -1,0 +1,51 @@
+% Compilar duas vezes com: pdflatex Relatorio_II_Unidade.tex
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{\frenchspacing}
+\usepackage[top=3cm,left=3cm,right=2cm,bottom=2cm]{geometry}
+\usepackage{setspace,booktabs,tabularx,array,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\autores}{João Paulo Sandes Brito}
+\hypersetup{pdftitle={Análise sintática e semântica de Mini Pascal},pdfauthor={\autores}}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{15pt}
+\onehalfspacing
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\secao}[2]{\par\addvspace{0.65\baselineskip}\noindent\textbf{#1\quad\MakeUppercase{#2}}\par\nobreak}
+\newcommand{\linguagemMP}{Mini\_Pascal}
+\newcommand{\cod}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{2.5em}
+\begin{document}
+\noindent{\small Universidade Estadual do Sudoeste da Bahia \enspace|\enspace Ciência da Computação\\
+Compiladores \enspace|\enspace 2026.2 \enspace|\enspace Prof. José Carlos Martins Oliveira}\par
+\smallskip\hrule\medskip
+\noindent{\Large\bfseries Análise sintática e semântica de \linguagemMP}\par
+\noindent\autores\par\medskip
+\begin{singlespace}
+\noindent\textbf{Resumo:} O analisador recebe um programa em \linguagemMP\ e devolve \cod{OK} ou erros com fase, linha e coluna. O léxico da primeira unidade fornece os tokens ao analisador SLR(1).\par
+\noindent\textbf{Palavras-chave:} compiladores; SLR(1); escopo.\par
+\smallskip
+\noindent\textbf{Syntax and semantic analysis of Mini\_Pascal}\par
+\noindent\textbf{Abstract:} The parser checks program structure; a second pass checks declarations, types and arguments.\par
+\noindent\textbf{Keywords:} compilers; SLR(1); scope.
+\end{singlespace}
+\secao{1}{Execução}
+No Windows, extraia o ZIP e abra \cod{executar.bat} com Java de desktop 17 ou superior no PATH. Em \textbf{Abrir .txt}, escolha um arquivo de \cod{testes} e clique em \textbf{Analisar}. Não é preciso recompilar. Para conferir todas as saídas, use:
+\par\noindent{\small\verb|java -jar dist/MiniPascal.jar --verificar|}
+\secao{2}{Gramática e implementação}
+O gerador constrói 149 estados LR(0), sem conflitos. Cada redução usa FOLLOW do lado esquerdo da produção. Comandos abertos e fechados ligam o \cod{else} ao \cod{if} pendente mais próximo, sem \cod{;} entre os ramos.
+
+À gramática da página 6 acrescentaram-se constantes, literais de texto e caractere, operadores lógicos, divisão por \cod{/} e os laços \cod{for} e \cod{repeat}. No \cod{for}, aceitam-se \cod{:=} e \cod{=}, este último usado no programa \textit{Piloto}. Blocos não podem ser vazios. Uma chamada sem argumentos admite \cod{p} ou \cod{p()}.
+
+\secao{3}{Testes e avaliação}
+Os 20 arquivos produziram a saída prevista: nove aceitos e onze rejeitados. No teste 13, \cod{local} está declarado, mas pertence a outro procedimento. No 14, \cod{dobrar(1 + 2)} é uma chamada bem formada; o erro é passar uma soma onde o parâmetro \cod{var} exige uma variável. Nos dois casos, só a análise semântica distingue o erro.
+
+A recuperação sintática ainda pode gerar mensagens em cascata. O analisador não verifica inicialização, não executa o programa e não gera código. O JAR foi testado em Linux com Java 21; a janela e o iniciador precisam de conferência no Windows.
+
+\smallskip\begin{singlespace}\small\noindent\textbf{Referência:} OLIVEIRA, José Carlos Martins. \textbf{Trabalho de Compiladores 2026.2}. UESB, 2026, p.~1--6.\end{singlespace}
+\end{document}

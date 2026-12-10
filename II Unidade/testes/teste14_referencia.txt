@@ -1,0 +1,8 @@
+program referencia;
+procedure dobrar(var n: integer);
+begin
+  n := n * 2;
+end;
+begin
+  dobrar(1 + 2);
+end.

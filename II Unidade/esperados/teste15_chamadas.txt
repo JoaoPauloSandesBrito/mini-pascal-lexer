@@ -1,0 +1,3 @@
+SEMANTICO [linha 8, coluna 3]: 'x' não é procedimento
+SEMANTICO [linha 9, coluna 3]: 'mostrar' espera 2 argumento(s); recebeu 1
+SEMANTICO [linha 10, coluna 11]: tipo incompatível no argumento 1 de 'mostrar': esperado REAL

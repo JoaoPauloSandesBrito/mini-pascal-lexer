@@ -1,0 +1,2 @@
+SEMANTICO [linha 4, coluna 6]: condição deve ser lógica
+SEMANTICO [linha 5, coluna 8]: read exige uma variável modificável

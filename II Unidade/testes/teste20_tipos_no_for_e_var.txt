@@ -1,0 +1,11 @@
+program limites;
+var x: integer;
+    r: real;
+procedure p(var a: real);
+begin
+  a := 1.0;
+end;
+begin
+  p(x);
+  for r := 1 to 2.5 do writeln(r);
+end.

@@ -1,0 +1,3 @@
+SEMANTICO [linha 9, coluna 5]: tipo incompatível no argumento 1 de 'p': esperado REAL
+SEMANTICO [linha 10, coluna 7]: o controle do for deve ser uma variável integer
+SEMANTICO [linha 10, coluna 17]: limite do for deve ser integer

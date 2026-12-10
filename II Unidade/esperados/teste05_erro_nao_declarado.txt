@@ -1,0 +1,1 @@
+SEMANTICO [linha 3, coluna 5]: identificador 'resultado' não foi declarado

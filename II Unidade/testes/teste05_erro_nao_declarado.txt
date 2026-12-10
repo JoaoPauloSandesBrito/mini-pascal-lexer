@@ -1,0 +1,5 @@
+program uso_invalido;
+begin
+    resultado := 10;
+end.
+

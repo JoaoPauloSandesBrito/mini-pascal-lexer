@@ -1,0 +1,1 @@
+SINTATICO [linha 4, coluna 3]: 'else' sem 'if' aberto; não separe os ramos com ';'

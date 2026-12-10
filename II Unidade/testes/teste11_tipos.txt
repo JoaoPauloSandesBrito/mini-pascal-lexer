@@ -1,0 +1,15 @@
+program tipos_validos;
+const inicio := 1;
+      tres := inicio + 2;
+var i: integer;
+    r: real;
+    c: char;
+    s: string;
+begin
+  c := 'A';
+  s := "aluno";
+  i := +tres div 2 mod 3;
+  r := -i / 2;
+  if ((r <= 0) and (i >= 0)) or not (c <> 'A') then write(c, s);
+  if (c < 'Z') and (s > "a") then writeln;
+end.

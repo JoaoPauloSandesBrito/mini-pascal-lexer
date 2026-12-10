@@ -1,0 +1,53 @@
+MINI_PASCAL — ROTEIRO DE APRESENTAÇÃO
+Duração sugerida: 6 a 7 minutos, incluindo a demonstração.
+
+Antes da aula
+Extraia o ZIP no Windows da apresentação. Confira java -version (17 ou
+superior) e abra executar.bat. Teste a janela, a leitura de um .txt e o
+contraste de Analisar. Rode --verificar no terminal; deixe o slide em PDF
+e a pasta testes abertos. O relatório em PDF é o documento para impressão.
+
+0:00–1:00 | Slides 1 e 2 — O que está sendo analisado?
+Use “total := 3;”. O léxico reconhece quatro tokens. O sintático aceita
+a forma de atribuição. O semântico verifica se total pode receber o valor.
+OK significa “programa aceito”, não “programa executado”.
+
+1:00–2:10 | Slide 3 — Mostre uma célula da tabela
+Depois de “program p;”, o estado 4 tem duas saídas ilustrativas:
+com var, desloca para 6; com begin, reduz SECTIONS a vazio e vai a 8
+por GOTO, sem consumir begin. Os conjuntos de itens são LR(0); as reduções
+usam FOLLOW. Em docs/tabela-slr.csv, estas são linhas do próprio gerador.
+
+2:10–2:55 | Slide 4 — Qual if recebe o else?
+Aponte para o if x = 0. É ele que recebe o else. O if externo permanece
+aberto; o while não muda essa associação. Um begin/end pode delimitar o
+ramo se a intenção for ligar o else ao if externo.
+
+2:55–3:40 | Slide 5 — Valor ou referência?
+“1 + 2” tem tipo inteiro, mas é uma expressão, não o nome de uma variável.
+Mostre por que faz sentido aceitá-la por valor e recusá-la no parâmetro var.
+
+3:40–5:55 | Slide 6 e janela — Execute três testes
+1. Abrir .txt → teste07_parametros.txt → Analisar. A saída é OK.
+   Na aba Símbolos, mostre o total global e os parâmetros de somar.
+2. Abra teste04_erro_sintatico.txt. A saída aponta a linha 5:
+   falta ';' antes de 'end'. O erro está no fim da atribuição anterior;
+   a linha 5 é onde o analisador percebe a falta. Acrescente o ';' na
+   linha 4, só no editor, e clique em Analisar novamente: agora dá OK.
+3. Abra teste13_variavel_local.txt. A linha 9 tenta usar local fora do
+   procedimento exemplo. A sintaxe é válida; o erro é de escopo.
+   Alternativa: no teste14_referencia.txt, o erro é na linha 7, coluna 10.
+
+5:55–6:40 | Slide 7 — Fechamento
+No terminal, a partir da pasta extraída:
+  java -jar dist/MiniPascal.jar --verificar
+O resultado esperado é “20/20 resultados conferem.” Nove entradas são válidas
+e onze foram rejeitadas como previsto. Cite um limite: não há execução,
+geração de código ou verificação de leitura antes de inicialização.
+
+Duas perguntas para o ensaio
+• Por que não basta usar a tabela léxica para identificar procedimentos?
+  Porque o papel de um nome e sua visibilidade dependem da declaração
+  e do escopo. A palavra procedure sinaliza a declaração ao parser.
+• Por que não emitir erros semânticos sobre uma sintaxe malformada?
+  Uma árvore parcial pode atribuir o nome ao ramo ou ao escopo errado.

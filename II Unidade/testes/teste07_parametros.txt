@@ -1,0 +1,11 @@
+program soma;
+var total: integer;
+procedure somar(valor: integer; var destino: integer);
+begin
+  destino := destino + valor;
+end;
+begin
+  total := 0;
+  somar(3, total);
+  writeln(total);
+end.

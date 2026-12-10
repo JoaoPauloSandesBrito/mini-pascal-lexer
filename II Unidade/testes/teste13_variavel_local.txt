@@ -1,0 +1,10 @@
+program escopo;
+procedure exemplo;
+var local: integer;
+begin
+  local := 1;
+end;
+begin
+  exemplo;
+  writeln(local);
+end.

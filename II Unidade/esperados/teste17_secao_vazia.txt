@@ -1,0 +1,1 @@
+SINTATICO [linha 3, coluna 1]: a seção 'var' exige pelo menos uma declaração

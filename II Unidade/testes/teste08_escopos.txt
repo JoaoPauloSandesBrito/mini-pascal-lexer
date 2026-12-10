@@ -1,0 +1,18 @@
+program escopos;
+var x: integer;
+var escala: real;
+procedure externo(valor: integer);
+var x: string;
+procedure interno(var s: string);
+begin
+  s := "local";
+  writeln(valor, s);
+end;
+begin
+  interno(x);
+end;
+begin
+  x := 2;
+  escala := x;
+  externo(x);
+end.

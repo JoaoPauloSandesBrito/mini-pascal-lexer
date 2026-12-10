@@ -1,0 +1,1 @@
+SINTATICO [linha 5, coluna 1]: falta ';' antes de 'end'

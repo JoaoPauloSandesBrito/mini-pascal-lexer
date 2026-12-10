@@ -1,0 +1,6 @@
+program sem_ponto_e_virgula;
+var x: integer;
+begin
+    x := 1
+end.
+

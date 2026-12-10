@@ -1,0 +1,5 @@
+program minimo;
+begin
+    writeln("OK");
+end.
+
